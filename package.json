@@ -1,0 +1,72 @@
+{
+  "name": "chai-dhaba-pos",
+  "version": "1.0.0",
+  "description": "Chai Dhaba, Cafe, Tea Stall & Restaurant POS System",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npx vite\" \"wait-on http://localhost:5173 && npx electron .\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "concurrently \"npx vite\" \"wait-on http://localhost:5173 && npx electron .\"",
+    "electron:build": "vite build && electron-builder",
+    "electron:build:win": "vite build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.chaidhaba.pos",
+    "productName": "Chai Dhaba POS",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": null,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Chai Dhaba POS"
+    },
+    "extraResources": [
+      {
+        "from": "database",
+        "to": "database",
+        "filter": ["**/*"]
+      }
+    ]
+  },
+  "keywords": ["pos", "chai", "dhaba", "cafe", "restaurant", "billing"],
+  "author": "Chai Dhaba POS",
+  "license": "ISC",
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.0",
+    "@vitejs/plugin-react": "^6.0.3",
+    "concurrently": "^10.0.3",
+    "electron": "^43.1.1",
+    "electron-builder": "^26.15.3",
+    "vite": "^8.1.5",
+    "wait-on": "^9.0.10"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "chart.js": "^4.5.1",
+    "react": "^19.2.7",
+    "react-bootstrap": "^2.10.10",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1",
+    "sql.js": "^1.14.1"
+  }
+}
